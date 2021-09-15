@@ -32,14 +32,18 @@ html {
 
 /* Colors for chart boxes, etc. */
 :root {
-    --sex-f-fg: #ce5380;
-    --sex-m-fg: #468bb6;
-    --sex-u-fg: #808080;
-    --sex-f-bg: #ede1e8;
-    --sex-m-bg: #d2e2ec;
-    --sex-u-bg: #fff;
-    --chart-line: solid #808080 thin;
     --chart-line-radius: 0.5rem;
+    --chart-line: solid #808080 thin;
+    --link-color-hover: #{$maj-c-theme-dark};
+    --link-color: #{$maj-c-theme-darker};
+    --link-decoration-hover: none;
+    --link-decoration: none;
+    --sex-f-bg: #ede1e8;
+    --sex-f-fg: #ce5380;
+    --sex-m-bg: #d2e2ec;
+    --sex-m-fg: #468bb6;
+    --sex-u-bg: #fff;
+    --sex-u-fg: #808080;
 }
 
 @include maj-cssvars((
@@ -73,16 +77,6 @@ html {
 /*
  * Html elements
  */
-
-a {
-    color: $maj-c-theme-darker;
-    text-decoration: none;
-}
-
-a:hover {
-    color: $maj-c-theme-dark;
-    text-decoration: none;
-}
 
 table {
     border-collapse: separate;
@@ -120,9 +114,10 @@ h4 {
         overflow-x: hidden;
 		
         .dropdown-item {
-            &.active {				
-                @include hover-focus() {
-                    color: theme-color();
+            &.active {
+                 &:hover, &:focus {
+                    color: $primary;
+                    background-color: $maj-c-theme-medium;
                 }
             }
 
@@ -141,6 +136,10 @@ h4 {
     }
 }
 
+.form-group {
+    margin-bottom: $spacer;
+}
+
 .input-group {
     &-text {
         *[class^='wt-icon-'] { color: #fff; }
@@ -150,7 +149,7 @@ h4 {
 
 input,
 select,
-.custom-select {
+.form-select {
     background-color: $maj-c-theme-lighter;
     border: solid 1px $maj-c-theme-medium;
 }
@@ -182,6 +181,13 @@ select,
     }
 }
 
+.btn-close {
+    &:hover {
+        background-color: $maj-c-theme-medium;
+        background-image: escape-svg($btn-close-bg);
+    }
+}
+
 .btn-link {
     padding-left: 0.25rem;
     padding-right: 0.25rem;
@@ -190,6 +196,11 @@ select,
         color: $maj-c-theme-dark;
         text-decoration: unset;
     }
+}
+
+.accordion-button,
+.accordion-button:not(.collapsed) {
+    background-color: $maj-c-theme-light;
 }
 
 /* Introduces issues in webtrees 2.0.9, but not sure why it was implemented in the first place
@@ -214,11 +225,12 @@ select,
         min-height: 28px;
 
         .select2-selection__rendered {
-            padding-left: 2px;
-        }
-
-        .NAME {
-            padding-left: 4px;
+            padding-left: $input-padding-x;
+            
+            .gallery {
+                margin-left: - 0.75 * $input-padding-x;
+                margin-right: 0.5 * $input-padding-x;
+            }
         }
     }
 }
